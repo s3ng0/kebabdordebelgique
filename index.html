@@ -7,20 +7,39 @@
     <style>
         body {
             margin: 0;
-            background-color: #000; /* Fond noir (mets #fff pour blanc) */
+            background-color: #000;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
+            overflow: hidden;
         }
         img {
             max-width: 100%;
             max-height: 100vh;
+            cursor: pointer; /* Affiche la petite main au survol */
+            transition: transform 0.1s;
+        }
+        /* Petit effet de zoom quand on clique dessus */
+        img:active {
+            transform: scale(0.95);
         }
     </style>
 </head>
 <body>
-    <!-- Change "pote.jpg" si ton image est en .png -->
-    <img src="pote.jpg" alt="Photo">
+
+    <img id="tete" src="pote.png" alt="Photo">
+    <audio id="bruit" src="son.mp3"></audio>
+
+    <script>
+        const image = document.getElementById('tete');
+        const son = document.getElementById('bruit');
+
+        image.addEventListener('click', () => {
+            son.currentTime = 0; // Remet le son au début si on spamme le clic
+            son.play();
+        });
+    </script>
+
 </body>
 </html>
