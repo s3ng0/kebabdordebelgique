@@ -13,15 +13,23 @@
             align-items: center;
             height: 100vh;
             overflow: hidden;
+            user-select: none; /* Évite de sélectionner l'image en spammant */
         }
         img {
             max-width: 100%;
             max-height: 100vh;
             cursor: pointer;
             transition: transform 0.1s;
+            z-index: 1;
         }
         img:active {
             transform: scale(0.95);
+        }
+        .caca {
+            position: fixed;
+            font-size: 40px;
+            pointer-events: none; /* Permet de cliquer sur la tête même si un caca passe devant */
+            z-index: 10;
         }
     </style>
 </head>
@@ -33,11 +41,68 @@
     <script>
         const image = document.getElementById('tete');
         const son = document.getElementById('bruit');
+        const cacas = [];
 
-        image.addEventListener('click', () => {
+        image.addEventListener('click', (e) => {
+            // 1. Jouer le son
             son.currentTime = 0;
             son.play();
+
+            // 2. Créer l'élément caca
+            const el = document.createElement('div');
+            el.className = 'caca';
+            el.textContent = '💩';
+            document.body.appendChild(el);
+
+            // Position de départ (là où la souris a cliqué)
+            const taille = 40;
+            let x = e.clientX - taille / 2;
+            let y = e.clientY - taille / 2;
+
+            // Vitesse et direction aléatoires
+            const vitesse = 4;
+            const angle = Math.random() * Math.PI * 2;
+            let vx = Math.cos(angle) * vitesse;
+            let vy = Math.sin(angle) * vitesse;
+
+            cacas.push({ el, x, y, vx, vy, taille });
         });
+
+        // Boucle d'animation pour faire rebondir tous les cacas
+        function animer() {
+            const largeurEcran = window.innerWidth;
+            const hauteurEcran = window.innerHeight;
+
+            for (let c of cacas) {
+                c.x += c.vx;
+                c.y += c.vy;
+
+                // Rebond gauche / droite
+                if (c.x <= 0) {
+                    c.x = 0;
+                    c.vx *= -1;
+                } else if (c.x + c.taille >= largeurEcran) {
+                    c.x = largeurEcran - c.taille;
+                    c.vx *= -1;
+                }
+
+                // Rebond haut / bas
+                if (c.y <= 0) {
+                    c.y = 0;
+                    c.vy *= -1;
+                } else if (c.y + c.taille >= hauteurEcran) {
+                    c.y = hauteurEcran - c.taille;
+                    c.vy *= -1;
+                }
+
+                c.el.style.left = c.x + 'px';
+                c.el.style.top = c.y + 'px';
+            }
+
+            requestAnimationFrame(animer);
+        }
+
+        animer();
     </script>
 
 </body>
