@@ -17,10 +17,9 @@
         img {
             max-width: 100%;
             max-height: 100vh;
-            cursor: pointer; /* Affiche la petite main au survol */
+            cursor: pointer;
             transition: transform 0.1s;
         }
-        /* Petit effet de zoom quand on clique dessus */
         img:active {
             transform: scale(0.95);
         }
@@ -28,15 +27,15 @@
 </head>
 <body>
 
-    <img id="tete" src="pote.png" alt="Photo">
-    <audio id="bruit" src="son.mp3"></audio>
+    <img id="tete" src="sAn.webp" alt="Photo">
+    <audio id="bruit" src="lugalu.ogg"></audio>
 
     <script>
         const image = document.getElementById('tete');
         const son = document.getElementById('bruit');
 
         image.addEventListener('click', () => {
-            son.currentTime = 0; // Remet le son au début si on spamme le clic
+            son.currentTime = 0;
             son.play();
         });
     </script>
